@@ -70,3 +70,35 @@ Alternative: a LoanRegistry or circulation service tracks loans by item.
 This supports global queries and history, but item operations must consult
 the service consistently. Maintaining a separate on-loan flag as well
 could produce contradictory state.
+
+## 3. Use case: Reserve a study room
+
+**Primary actor:** Student.
+
+**Preconditions:** The student is signed in and has selected a room,
+date, and time interval. The room is not guaranteed to remain available.
+
+**Trigger:** The student submits a reservation request.
+
+**Success outcome:** A reservation is recorded for the student’s chosen
+room and interval, with no overlapping reservation. Confirmation is displayed.
+
+### Main success scenario
+
+1. The student submits the selected room, date, and interval.
+2. The system validates the selection and checks availability.
+3. The system records the reservation, ensuring that no conflicting
+   reservation can be accepted between checking and saving.
+4. The system displays confirmation with the room, date, and interval.
+
+### Extension: Room becomes unavailable
+
+At steps 2–3, another reservation has taken the requested interval.
+The system creates no reservation for this request, explains that the room
+is unavailable, and lets the student choose another room or interval.
+
+### Extension: Saving fails
+
+At step 3, the system cannot save the reservation.
+It leaves no partial reservation, tells the student the booking was not
+completed, and permits a retry. No success confirmation is displayed.
